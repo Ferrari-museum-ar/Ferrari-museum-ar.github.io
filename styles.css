@@ -1,0 +1,162 @@
+/* Nuevo styles.css inspirado fielmente en ferrari.com (estructura base, NO copia literal) */
+
+:root {
+  --ferrari-red: #e32119;
+  --ferrari-black: #0a0a0a;
+  --ferrari-dark: #111111;
+  --ferrari-gray: #e6e6e6;
+  --ferrari-white: #ffffff;
+  --ferrari-yellow: #f7d100;
+  --font-main: 'Inter', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ferrari-white);
+  color: var(--ferrari-black);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* HEADER estilo Ferrari.com */
+header {
+  width: 100%;
+  padding: 1.3rem 2rem;
+  background: var(--ferrari-black);
+  color: var(--ferrari-white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+header img.logo {
+  width: 55px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  color: var(--ferrari-white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--ferrari-red);
+  transition: 0.3s;
+}
+
+/* HERO estilo Ferrari */
+.hero {
+  height: 95vh;
+  background: url('https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg') center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem;
+  color: var(--ferrari-white);
+}
+
+.hero h1 {
+  font-size: 3.8rem;
+  text-shadow: 0 3px 6px #000;
+}
+
+/* SECCIONES */
+main {
+  padding: 7rem 2rem 4rem;
+  max-width: 1100px;
+  margin: 90px auto 0; /* Evita que el header tape contenido */
+}
+
+section {
+  margin-bottom: 4rem;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  color: var(--ferrari-red);
+}
+
+section p,
+section li {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+ul, ol {
+  margin-left: 1.5rem;
+}
+
+/* ANIMACIÓN tipo Ferrari.com */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FOOTER negro minimal */
+footer {
+  background: var(--ferrari-black);
+  color: var(--ferrari-gray);
+  padding: 3rem 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* FIJA el problema de secciones pegadas */
+.cultura-section {
+  padding: 4rem 0;         /* separación vertical real */
+  border-bottom: 1px solid rgba(0,0,0,0.08); /* opcional, estilo Ferrari moderno */
+}
+
+/* separa el hero del contenido */
+.hero-cultura {
+  margin-bottom: 4rem;
+}
+
+/* el grid estaba sin respiración alrededor */
+.cultura-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;             /* separación entre texto e imágenes */
+  margin-top: 2rem;        /* separación del título */
+}
+
+.cultura-grid img,
+.cultura-grid .video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* para pantallas pequeñas */
+@media (max-width: 900px) {
+  .cultura-grid {
+    grid-template-columns: 1fr;
+  }
+}

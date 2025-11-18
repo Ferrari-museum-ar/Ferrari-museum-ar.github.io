@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferrari - Autos</title>
+  <link rel="stylesheet" href="styles_autos.css" />
+</head>
+<body>
+
+<header>
+  <!-- Logo a la izquierda -->
+  <div class="logo">
+    <img src="./imagenes/logo.jpg" alt="Ferrari Logo">
+  </div>
+  
+  <!-- Menú hamburguesa para móvil -->
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  
+  <!-- Navegación a la derecha -->
+  <nav>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="./index.html">INICIO</a></li>
+      <li><a href="./hitoria_V2.html">HISTORIA</a></li>
+      <li><a href="./competencia.html">COMPETENCIA</a></li>
+      <li><a href="./autos_v2.html" class="active">AUTOS</a></li>
+      <li><a href="./ferrari_cultura_v2.html">CULTURA</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Autos Ferrari</h1>
+</section>
+
+<main>
+  <!-- GALERÍA CON EFECTO HOVER -->
+  <section id="galeria" class="seccion-ferrari">
+    <h2>Galería Ferrari</h2>
+    <div class="galeria-ferrari">
+      <!-- Carta 1 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/purosangue.jpg" alt="Ferrari Purosangue" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">Purosangue</div>
+          <div class="carta-auto-desc">El primer Ferrari de cuatro puertas. Potencia y lujo en su máxima expresión.</div>
+        </div>
+      </div>
+      
+      <!-- Carta 2 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/sf90.jpg" alt="Ferrari SF90" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">SF90 Stradale</div>
+          <div class="carta-auto-desc">Híbrido enchufable con 1000 CV. Tecnología de F1 para la carretera.</div>
+        </div>
+      </div>
+      
+      <!-- Carta 3 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/296 GTB.jpg" alt="Ferrari 296 GTB" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">296 GTB</div>
+          <div class="carta-auto-desc">V6 híbrido que redefine el concepto de berlinetta.</div>
+        </div>
+      </div>
+      
+      <!-- Carta 4 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/f8 tributo.jpg" alt="Ferrari F8 Tributo" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">F8 Tributo</div>
+          <div class="carta-auto-desc">Homenaje al motor V8 más premiado de la historia.</div>
+        </div>
+      </div>
+      
+      <!-- Carta 5 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/roma.jpg" alt="Ferrari Roma" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">Roma</div>
+          <div class="carta-auto-desc">Elegancia atemporal y rendimiento excepcional.</div>
+        </div>
+      </div>
+      
+      <!-- Carta 6 -->
+      <div class="carta-auto">
+        <img src="./imagenes/autos/812gts.jpg" alt="Ferrari 812 GTS" class="carta-auto-img">
+        <div class="carta-auto-info">
+          <div class="carta-auto-nombre">812 GTS</div>
+          <div class="carta-auto-desc">El spider más potente de la historia Ferrari.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER PREMIUM -->
+  <section id="slider" class="seccion-ferrari">
+    <h2>Modelos Destacados</h2>
+    <div class="slider-ferrari">
+      <div class="slides-container" id="slides-container">
+        <!-- Slide 1 -->
+        <div class="slide-ferrari">
+          <img src="./imagenes/autos/sf90.jpg" alt="SF90 Stradale">
+          <div class="slide-info">
+            <div class="slide-nombre">SF90 Stradale</div>
+            <div class="slide-desc">El primer Ferrari híbrido enchufable de serie - 1000 CV de potencia</div>
+          </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide-ferrari">
+          <img src="./imagenes/autos/812gts.jpg" alt="812 GTS">
+          <div class="slide-info">
+            <div class="slide-nombre">812 GTS</div>
+            <div class="slide-desc">Motor V12 naturalmente aspirado - 800 CV de potencia pura</div>
+          </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide-ferrari">
+          <img src="./imagenes/autos/purosangue.jpg" alt="Purosangue">
+          <div class="slide-info">
+            <div class="slide-nombre">Purosangue</div>
+            <div class="slide-desc">El Ferrari que cambia las reglas - Cuatro puertas, alma Ferrari</div>
+          </div>
+        </div>
+      </div>
+      
+      <button id="prev-ferrari" class="slider-btn-ferrari">❮</button>
+      <button id="next-ferrari" class="slider-btn-ferrari">❯</button>
+      
+      <div class="slider-indicators" id="slider-indicators">
+        <div class="indicator active" data-index="0"></div>
+        <div class="indicator" data-index="1"></div>
+        <div class="indicator" data-index="2"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 Ferrari. Página inspirada en ferrari.com</p>
+</footer>
+
+<script>
+  // SLIDER FERRARI PREMIUM
+  let currentSlide = 0;
+  const slidesContainer = document.getElementById('slides-container');
+  const slides = document.querySelectorAll('.slide-ferrari');
+  const indicators = document.querySelectorAll('.indicator');
+  const totalSlides = slides.length;
+
+  function updateSlider() {
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // Actualizar indicadores
+    indicators.forEach((indicator, index) => {
+      indicator.classList.toggle('active', index === currentSlide);
+    });
+  }
+
+  document.getElementById('next-ferrari').addEventListener('click', () => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlider();
+  });
+
+  document.getElementById('prev-ferrari').addEventListener('click', () => {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateSlider();
+  });
+
+  // Click en indicadores
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      currentSlide = index;
+      updateSlider();
+    });
+  });
+
+  // Auto-slide cada 5 segundos
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlider();
+  }, 5000);
+
+  // ANIMACIONES SCROLL PARA SECCIONES FERRARI
+  const seccionesFerrari = document.querySelectorAll('.seccion-ferrari');
+  
+  function animarSecciones() {
+    const trigger = window.innerHeight * 0.85;
+    seccionesFerrari.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < trigger) sec.classList.add('visible');
+    });
+  }
+
+  window.addEventListener('scroll', animarSecciones);
+  window.addEventListener('load', animarSecciones);
+
+  // MENÚ HAMBURGUESA
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      toggle.classList.toggle('open');
+    });
+  }
+</script>
+
+</body>
+</html>

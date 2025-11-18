@@ -1,0 +1,544 @@
+/* =========================================================
+   STYLES.CSS UNIFICADO - Ferrari Museum Premium
+   ========================================================= */
+
+:root {
+  --ferrari-red: #e32119;
+  --ferrari-black: #0a0a0a;
+  --ferrari-dark: #111111;
+  --ferrari-gray: #e6e6e6;
+  --ferrari-white: #ffffff;
+  --ferrari-yellow: #f7d100;
+  --font-main: 'Inter', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ferrari-black);
+  color: var(--ferrari-white);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ================================
+   HEADER FERRARI PREMIUM - CORREGIDO
+   ================================ */
+header {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--ferrari-black);
+  color: var(--ferrari-white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 80px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* LOGO FERRARI - CORREGIDO */
+.logo {
+  flex: 0 0 auto;
+}
+
+.logo img {
+  width: 50px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* NAVEGACIÓN PREMIUM - CORREGIDO */
+nav {
+  flex: 0 0 auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--ferrari-white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ferrari-red);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--ferrari-red);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* MENU HAMBURGUESA PREMIUM */
+.menu-toggle {
+  width: 32px;
+  height: 22px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+  transform-origin: center;
+}
+
+.menu-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ================================
+   HERO SECTIONS PREMIUM
+   ================================ */
+.hero {
+  height: 80vh;
+  background: url('./imagenes/autos/ferrari-fondo-1052207.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-top: 80px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0,0,0,0.7) 0%, rgba(227,33,25,0.2) 100%);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.8);
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease-out;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ================================
+   MAIN CONTENT PREMIUM
+   ================================ */
+main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 100px auto 0;
+  min-height: calc(100vh - 200px);
+}
+
+/* TÍTULOS PREMIUM */
+section h1 {
+  text-align: center;
+  color: var(--ferrari-white);
+  margin-bottom: 3rem;
+  font-size: 2.8rem;
+  padding-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+}
+
+section h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--ferrari-red);
+  margin: 1rem auto;
+}
+
+section h2 {
+  color: var(--ferrari-white);
+  margin: 3rem 0 1.5rem 0;
+  font-size: 2.2rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--ferrari-red);
+}
+
+/* ================================
+   GALERÍA FERRARI PREMIUM
+   ================================ */
+.galeria-ferrari {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin: 4rem 0;
+}
+
+.carta-auto {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: var(--ferrari-dark);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.carta-auto:hover {
+  transform: translateY(-8px);
+  border-color: var(--ferrari-red);
+  box-shadow: 0 12px 30px rgba(227, 33, 25, 0.3);
+}
+
+.carta-auto-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.carta-auto:hover .carta-auto-img {
+  transform: scale(1.05);
+  filter: blur(3px) brightness(0.6);
+}
+
+.carta-auto-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(227,33,25,0.9) 0%, rgba(0,0,0,0.9) 100%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  padding: 2rem;
+  text-align: center;
+}
+
+.carta-auto:hover .carta-auto-info {
+  opacity: 1;
+}
+
+.carta-auto-nombre {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.carta-auto-desc {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+/* ================================
+   SLIDER FERRARI PREMIUM
+   ================================ */
+.slider-ferrari {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 4rem 0;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.slides-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-ferrari {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide-ferrari img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  padding: 3rem 2rem 2rem;
+  transform: translateY(100px);
+  transition: transform 0.4s ease;
+}
+
+.slide-ferrari:hover .slide-info {
+  transform: translateY(0);
+}
+
+.slide-nombre {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.slide-desc {
+  font-size: 1rem;
+  opacity: 0.9;
+  color: var(--ferrari-gray);
+}
+
+.slider-btn-ferrari {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(227, 33, 25, 0.8);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-btn-ferrari:hover {
+  background: var(--ferrari-red);
+  transform: translateY(-50%) scale(1.1);
+}
+
+#prev-ferrari { left: 20px; }
+#next-ferrari { right: 20px; }
+
+.slider-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: var(--ferrari-red);
+  transform: scale(1.2);
+}
+
+/* ================================
+   ANIMACIONES FERRARI
+   ================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(227, 33, 25, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(227, 33, 25, 0.8); }
+}
+
+.carta-auto:hover {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ANIMACIONES SCROLL */
+.seccion-ferrari {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.seccion-ferrari.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================================
+   FOOTER PREMIUM
+   ================================ */
+footer {
+  background: var(--ferrari-dark);
+  color: var(--ferrari-gray);
+  padding: 3rem 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+@media (max-width: 900px) {
+  header {
+    padding: 1rem;
+    height: 70px;
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100vh;
+    background: var(--ferrari-dark);
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    padding-left: 2rem;
+    transition: 0.4s ease;
+    border-left: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .nav-links.open {
+    right: 0;
+  }
+  
+  .nav-links a {
+    font-size: 1.1rem;
+  }
+  
+  main {
+    margin-top: 90px;
+  }
+  
+  .hero {
+    margin-top: 70px;
+    height: 50vh;
+    padding: 2rem;
+  }
+  
+  .galeria-ferrari {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contenido,
+  main {
+    padding: 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  
+  .slider-ferrari {
+    height: 350px;
+  }
+  
+  .carta-auto-nombre {
+    font-size: 1.4rem;
+  }
+  
+  .slide-nombre {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo img {
+    width: 40px;
+  }
+  
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  
+  .nav-links {
+    width: 100%;
+    right: -100%;
+  }
+}

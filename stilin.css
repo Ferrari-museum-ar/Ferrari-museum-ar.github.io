@@ -1,0 +1,414 @@
+/* =========================================================
+   STYLES.CSS UNIFICADO - Ferrari Museum
+   Combina: styles.css + styles_cultura.css + stylos.css
+   Soluciona: 
+   ✓ Logo gigante
+   ✓ Header de tamaño correcto
+   ✓ Título visible
+   ========================================================= */
+
+:root {
+  --ferrari-red: #e32119;
+  --ferrari-black: #0a0a0a;
+  --ferrari-dark: #111111;
+  --ferrari-gray: #e6e6e6;
+  --ferrari-white: #ffffff;
+  --ferrari-yellow: #f7d100;
+  --font-main: 'Inter', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ferrari-white);
+  color: var(--ferrari-black);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ================================
+   HEADER FIXED - CORREGIDO
+   ================================ */
+header {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--ferrari-black);
+  color: var(--ferrari-white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 80px; /* ALTURA FIJA */
+}
+
+/* LOGO - TAMAÑO CORREGIDO */
+header .logo img {
+  width: 50px !important; /* FORZAR TAMAÑO */
+  height: auto !important;
+  max-width: 50px !important;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--ferrari-white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ferrari-red);
+}
+
+/* MENU HAMBURGUESA */
+.menu-toggle {
+  width: 32px;
+  height: 22px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* ================================
+   MAIN CONTENT - MARGIN TOP CORREGIDO
+   ================================ */
+main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 100px auto 0; /* MARGIN TOP para evitar header de 80px */
+  min-height: calc(100vh - 200px);
+}
+
+.contenido {
+  max-width: 1200px;
+  margin: 100px auto 0; /* MISMO MARGIN TOP */
+  padding: 2rem;
+}
+
+/* ================================
+   HERO SECTIONS
+   ================================ */
+.hero {
+  height: 95vh;
+  background: url('https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg') center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem;
+  color: var(--ferrari-white);
+  margin-top: 80px; /* COINCIDE CON ALTURA DEL HEADER */
+}
+
+.hero h1 {
+  font-size: 3.8rem;
+  text-shadow: 0 3px 6px #000;
+}
+
+.hero-cultura {
+  height: 60vh;
+  background: url("https://www.ferrari.com/images/auto-carousel/8102bc4b-66b0-4d51-ba10-0c9c27bb1e76.jpeg") center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem;
+  margin-top: 80px; /* COINCIDE CON ALTURA DEL HEADER */
+  margin-bottom: 4rem;
+}
+
+.hero-cultura h1 {
+  font-size: 3rem;
+  color: white;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* ================================
+   CONTENIDO HISTORIA - IMÁGENES INTERCALADAS
+   ================================ */
+.contenido h1 {
+  text-align: center;
+  color: var(--ferrari-red);
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  padding-top: 1rem;
+}
+
+.contenido h2 {
+  color: var(--ferrari-red);
+  margin: 3rem 0 1.5rem 0;
+  border-bottom: 2px solid var(--ferrari-gray);
+  padding-bottom: 0.5rem;
+}
+
+/* Contenedor para imagen y texto intercalado */
+.fila-imagen-texto {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin: 3rem 0;
+  padding: 2rem 0;
+}
+
+.fila-izquierda {
+  flex-direction: row;
+}
+
+.fila-derecha {
+  flex-direction: row-reverse;
+}
+
+.contenedor-imagen {
+  flex: 0 0 45%;
+  text-align: center;
+}
+
+.img-historia {
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.img-historia:hover {
+  transform: scale(1.02);
+}
+
+.contenedor-texto {
+  flex: 1;
+  padding: 1rem;
+}
+
+.contenedor-texto p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+
+.pie-foto {
+  font-style: italic;
+  color: #666;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+@media (max-width: 900px) {
+  header {
+    padding: 1rem;
+    height: 70px; /* ALTURA REDUCIDA EN MÓVIL */
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100vh;
+    background: var(--ferrari-black);
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    padding-left: 2rem;
+    transition: 0.4s ease;
+  }
+  
+  .nav-links.open {
+    right: 0;
+  }
+  
+  .nav-links a {
+    font-size: 1.1rem;
+  }
+  
+  /* AJUSTAR MARGIN TOP EN MÓVIL */
+  main,
+  .contenido {
+    margin-top: 90px;
+  }
+  
+  .hero,
+  .hero-cultura {
+    margin-top: 70px;
+    height: 50vh;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .fila-imagen-texto {
+    flex-direction: column !important;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .contenedor-imagen {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  
+  .img-historia {
+    height: 250px;
+    max-width: 100%;
+  }
+  
+  .contenido,
+  main {
+    padding: 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  
+  .hero-cultura h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header .logo img {
+    width: 40px !important;
+    max-width: 40px !important;
+  }
+  
+  .img-historia {
+    height: 200px;
+  }
+  
+  .contenido h1 {
+    font-size: 2rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  
+  .hero-cultura h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ================================
+   ESTILOS RESTANTES (se mantienen igual)
+   ================================ */
+.cultura-section {
+  padding: 4rem 0;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.cultura-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.cultura-section h2 {
+  font-size: 2.2rem;
+  color: #e32119;
+  margin-bottom: 0.5rem;
+}
+
+.cultura-section .sub {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+.cultura-grid img,
+.cultura-grid .video {
+  width: 100%;
+  border-radius: 8px;
+}
+
+section {
+  margin-bottom: 4rem;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  color: var(--ferrari-red);
+}
+
+section p,
+section li {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+ul, ol {
+  margin-left: 1.5rem;
+}
+
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+iframe {
+  display: block;
+  margin: 2rem auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+footer {
+  background: var(--ferrari-black);
+  color: var(--ferrari-gray);
+  padding: 3rem 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
